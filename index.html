@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parul & Nilesh — Royal Wedding Invitation</title>
-  <!-- Google Fonts for Royal Typography -->
+  <title>Parul &amp; Nilesh — Royal Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --maroon-deep: #2b050b;
-      --maroon-rich: #4a0a14;
-      --maroon-card: rgba(65, 10, 19, 0.85);
-      --gold-primary: #d4af37;
-      --gold-light: #f3e5ab;
-      --gold-dark: #aa8222;
-      --ivory: #fdf8ef;
-      --text-muted: #e6d5b8;
+      --maroon-void: #190206;
+      --maroon-deep: #2c040b;
+      --maroon-rich: #4d0915;
+      --maroon-card: rgba(58, 7, 16, 0.82);
+      --gold-1: #fff0b3;
+      --gold-2: #d4af37;
+      --gold-3: #9e7619;
+      --ivory: #fdf7ec;
+      --text-soft: #ead7b7;
     }
 
     * {
@@ -30,60 +30,134 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--maroon-deep);
+      background: radial-gradient(circle at 50% 15%, #5c0b19 0%, var(--maroon-deep) 52%, var(--maroon-void) 100%);
       color: var(--ivory);
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
-        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.03) 0px, rgba(212, 175, 55, 0.03) 1px, transparent 1px, transparent 12px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
     }
 
-    /* Decorative Royal Frame Border */
+    /* Ambient Royal Mandala Glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -30%;
+      background: repeating-radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04) 0px, rgba(212, 175, 55, 0.04) 2px, transparent 2px, transparent 28px);
+      animation: slowSpin 90s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating Gold Sparkles Canvas */
+    #sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Royal Border Frame */
     .royal-frame {
       position: fixed;
       inset: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 12px;
       pointer-events: none;
-      z-index: 50;
-      border-radius: 8px;
-    }
-    .royal-frame::before {
-      content: '';
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(212, 175, 55, 0.15);
-      border-radius: 5px;
+      z-index: 40;
+      box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.08);
     }
 
-    /* Top Bar */
+    /* GRAND ENTRANCE OVERLAY */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #470712 0%, #170105 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-curtain.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .crest-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 22px auto;
+      position: relative;
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.35), inset 0 0 20px rgba(212, 175, 55, 0.2);
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    .crest-ring::after {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 240, 179, 0.5);
+      animation: slowSpin 18s linear infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); transform: scale(1); }
+      50% { box-shadow: 0 0 45px rgba(212, 175, 55, 0.65); transform: scale(1.04); }
+    }
+
+    .crest-text {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.8rem;
+      color: var(--gold-1);
+      letter-spacing: 2px;
+    }
+
+    /* HEADER */
     header {
-      padding: 20px 24px 10px;
+      padding: 18px 22px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 20;
+      position: relative;
+      z-index: 25;
     }
 
     .monogram {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.3rem;
-      color: var(--gold-primary);
+      font-size: 1.25rem;
+      background: linear-gradient(120deg, var(--gold-1), var(--gold-2), var(--gold-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       letter-spacing: 2px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .music-btn {
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px solid var(--gold-primary);
-      color: var(--gold-light);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      letter-spacing: 1px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: var(--gold-1);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -92,17 +166,17 @@
     }
 
     .music-btn:hover {
-      background: var(--gold-primary);
-      color: var(--maroon-deep);
+      background: var(--gold-2);
+      color: var(--maroon-void);
     }
 
-    /* Page Container (App-Style View Switching) */
+    /* MAIN VIEWPORT */
     main {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 15px 20px 95px;
+      padding: 12px 18px 95px;
       position: relative;
       z-index: 10;
     }
@@ -110,81 +184,87 @@
     .page {
       display: none;
       width: 100%;
-      max-width: 650px;
-      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      max-width: 660px;
     }
 
     .page.active {
       display: block;
+      animation: pageReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes pageEnter {
-      from {
+    @keyframes pageReveal {
+      0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(24px) scale(0.97);
+        filter: blur(4px);
       }
-      to {
+      100% {
         opacity: 1;
         transform: translateY(0) scale(1);
+        filter: blur(0);
       }
     }
 
-    /* Common Card Styling */
-    .glass-card {
-      background: var(--maroon-card);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 16px;
-      padding: 32px 24px;
+    .royal-card {
+      background: linear-gradient(160deg, rgba(84, 11, 24, 0.88), rgba(36, 4, 10, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      padding: 30px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(212, 175, 55, 0.08);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 30px rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(12px);
       position: relative;
+      overflow: hidden;
+    }
+
+    /* Shimmer sweep across card */
+    .royal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 179, 0.08), transparent);
+      transform: skewX(-20deg);
+      animation: cardSweep 6.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes cardSweep {
+      0%, 70% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .shloka {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      color: var(--gold-primary);
-      letter-spacing: 1.5px;
+      font-size: 1.05rem;
+      color: var(--gold-1);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-2);
       margin-bottom: 10px;
     }
 
-    .divider {
-      width: 140px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      margin: 16px auto;
-      position: relative;
-    }
-    .divider::after {
-      content: '✦';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--maroon-rich);
-      padding: 0 8px;
-      color: var(--gold-primary);
-      font-size: 0.8rem;
-    }
-
-    /* Home Page Specific */
-    .subtitle {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .couple-names {
+    .couple-title {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-size: clamp(1.9rem, 6.2vw, 3rem);
       line-height: 1.25;
-      background: linear-gradient(to right, var(--gold-light), var(--gold-primary), var(--gold-light));
+      background: linear-gradient(135deg, #fff5cc 0%, #d4af37 48%, #fff0b3 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin: 10px 0;
+      animation: goldShift 5s linear infinite;
+    }
+
+    @keyframes goldShift {
+      to { background-position: 200% center; }
     }
 
     .amp {
@@ -192,564 +272,717 @@
       font-style: italic;
       font-size: 2rem;
       display: block;
-      margin: 4px 0;
-      -webkit-text-fill-color: var(--gold-primary);
+      margin: 2px 0;
+      -webkit-text-fill-color: var(--gold-2);
     }
 
-    .wedding-date-badge {
+    .gold-divider {
+      width: 170px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+      margin: 16px auto;
+      position: relative;
+    }
+
+    .gold-divider::after {
+      content: '❖';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      background: #380710;
+      padding: 0 10px;
+      color: var(--gold-1);
+      font-size: 0.85rem;
+    }
+
+    .date-pill {
       display: inline-block;
-      margin-top: 14px;
-      padding: 8px 22px;
-      border: 1px solid var(--gold-primary);
-      border-radius: 30px;
+      margin-top: 12px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-2);
+      background: rgba(212, 175, 55, 0.12);
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 2px;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-1);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
     }
 
     /* Countdown */
-    .countdown {
+    .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
-    .time-box {
-      background: rgba(25, 3, 7, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 10px;
-      padding: 10px 5px;
+    .cd-box {
+      background: rgba(22, 2, 6, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      padding: 11px 6px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .time-box span {
+    .cd-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-1);
+    }
+
+    .cd-box span {
       display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 700;
-      color: var(--gold-primary);
+      color: var(--gold-1);
     }
 
-    .time-box small {
+    .cd-box small {
       font-size: 0.65rem;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
+      color: var(--text-soft);
     }
 
-    .cta-btn {
-      margin-top: 26px;
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: var(--maroon-deep);
+    .royal-btn {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #f5df8a, #d4af37, #a87d1c);
+      color: var(--maroon-void);
       border: none;
-      padding: 12px 28px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+    .royal-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.48);
     }
 
-    /* Section Headings */
-    .section-title {
+    .ghost-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-2);
+      color: var(--gold-1);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .ghost-btn:hover {
+      background: var(--gold-2);
+      color: var(--maroon-void);
+      font-weight: 600;
+    }
+
+    .heading-royal {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.6rem;
-      color: var(--gold-primary);
-      margin-bottom: 6px;
+      font-size: 1.55rem;
+      color: var(--gold-1);
     }
 
-    /* Family Page */
-    .host-block {
-      margin: 18px 0;
-      padding: 16px;
-      background: rgba(25, 3, 7, 0.45);
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.2);
+    /* Parivaar Cards */
+    .family-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(22, 2, 6, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.25);
     }
 
-    .host-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold-primary);
-      margin-bottom: 8px;
-    }
-
-    .host-names {
+    .family-names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--ivory);
-      line-height: 1.5;
+      line-height: 1.55;
+      margin-top: 6px;
     }
 
-    .invite-note {
+    .bless-quote {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
       font-style: italic;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-top: 14px;
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+      margin-top: 16px;
     }
 
-    /* Events Page */
-    .event-list {
+    /* Events Staggered List */
+    .events-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 16px;
       text-align: left;
     }
 
-    .event-item {
-      background: rgba(25, 3, 7, 0.55);
-      border-left: 3px solid var(--gold-primary);
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
-      border-right: 1px solid rgba(212, 175, 55, 0.2);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 10px;
-      padding: 14px 16px;
+    .event-row {
+      background: rgba(22, 2, 6, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-left: 4px solid var(--gold-2);
+      border-radius: 12px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .event-info h3 {
+    .page.active .event-row {
+      animation: slideItem 0.45s ease forwards;
+    }
+    .page.active .event-row:nth-child(1) { animation-delay: 0.08s; }
+    .page.active .event-row:nth-child(2) { animation-delay: 0.16s; }
+    .page.active .event-row:nth-child(3) { animation-delay: 0.24s; }
+    .page.active .event-row:nth-child(4) { animation-delay: 0.32s; }
+
+    @keyframes slideItem {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .event-row:hover {
+      border-color: var(--gold-1);
+      transform: translateX(3px);
+    }
+
+    .event-row.featured-wedding {
+      background: linear-gradient(120deg, rgba(212, 175, 55, 0.18), rgba(35, 3, 9, 0.78));
+      border-left-color: var(--gold-1);
+      border-color: rgba(255, 240, 179, 0.55);
+    }
+
+    .event-row h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      color: var(--gold-light);
-      margin-bottom: 3px;
+      font-size: 1.32rem;
+      color: var(--gold-1);
     }
 
-    .event-info p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .event-row p {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 2px;
     }
 
-    .event-date-tag {
+    .event-meta {
       text-align: right;
-      min-width: 95px;
+      min-width: 96px;
     }
 
-    .event-date-tag strong {
+    .event-meta strong {
       display: block;
-      font-size: 0.85rem;
-      color: var(--gold-primary);
+      font-size: 0.82rem;
+      color: var(--gold-1);
     }
 
-    .event-date-tag span {
+    .event-meta span {
       font-size: 0.72rem;
       color: var(--ivory);
       opacity: 0.85;
     }
 
-    /* Venue Page */
-    .venue-box {
-      margin-top: 18px;
-      padding: 22px 16px;
-      background: rgba(25, 3, 7, 0.55);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 12px;
+    /* Venue Map & Distance Box */
+    .map-frame-wrap {
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
-    .venue-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 6px;
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 215px;
+      border: 0;
+      display: block;
+      filter: contrast(1.05) saturate(0.95);
     }
 
-    .venue-address {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.5;
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .map-link-btn {
-      display: inline-block;
-      text-decoration: none;
-      background: transparent;
-      border: 1px solid var(--gold-primary);
-      color: var(--gold-light);
-      padding: 10px 22px;
-      border-radius: 25px;
+    .distance-readout {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
       font-size: 0.82rem;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
+      color: var(--gold-1);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .map-link-btn:hover {
-      background: var(--gold-primary);
-      color: var(--maroon-deep);
-    }
-
-    /* RSVP Page */
-    .rsvp-form {
+    /* RSVP Form */
+    .rsvp-box {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 16px;
       text-align: left;
     }
 
-    .rsvp-form input, .rsvp-form select {
+    .rsvp-box input, .rsvp-box select {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid rgba(212, 175, 55, 0.4);
-      background: rgba(25, 3, 7, 0.7);
+      background: rgba(20, 2, 6, 0.78);
       color: var(--ivory);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
     }
 
-    .rsvp-form input:focus, .rsvp-form select:focus {
-      border-color: var(--gold-primary);
+    .rsvp-box input:focus, .rsvp-box select:focus {
+      border-color: var(--gold-1);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
     }
 
-    /* Bottom App Navigation Bar */
-    nav.bottom-nav {
+    /* Bottom App Nav */
+    nav.app-nav {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(35, 5, 10, 0.95);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 40px;
+      background: rgba(28, 3, 8, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
       padding: 6px 8px;
       display: flex;
       gap: 4px;
       z-index: 60;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
     }
 
-    .nav-btn {
+    .tab-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 9px 14px;
-      border-radius: 30px;
-      font-size: 0.74rem;
+      color: var(--text-soft);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.5px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.28s ease;
       white-space: nowrap;
     }
 
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: var(--maroon-deep);
-      font-weight: 600;
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f5df8a, #d4af37);
+      color: var(--maroon-void);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
     }
 
     @media (max-width: 420px) {
-      .nav-btn {
-        padding: 8px 10px;
-        font-size: 0.68rem;
-      }
-      .glass-card {
-        padding: 26px 16px;
-      }
+      .tab-btn { padding: 8px 9px; font-size: 0.67rem; }
+      .royal-card { padding: 24px 15px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Outer Gold Border -->
+  <!-- Floating Gold Particles -->
+  <canvas id="sparkles"></canvas>
+
+  <!-- Royal Frame -->
   <div class="royal-frame"></div>
 
-  <!-- Header -->
+  <!-- ROYAL ENTRANCE CURTAIN -->
+  <div id="intro-curtain">
+    <div class="shloka">॥ श्री गणेशाय नमः ॥</div>
+    <div class="kicker" style="margin-top: 4px;">A Royal Union</div>
+    <div class="crest-ring">
+      <div class="crest-text">P &amp; N</div>
+    </div>
+    <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold-1);">
+      Parul Tripathi &amp; Nilesh Shukla
+    </div>
+    <div style="font-size: 0.8rem; color: var(--text-soft); margin-top: 6px; letter-spacing: 1.5px;">
+      9 March 2027 • Mayur Palace
+    </div>
+    <button class="royal-btn" onclick="unlockInvitation()">Open Invitation ✦</button>
+  </div>
+
+  <!-- Top Header -->
   <header>
     <div class="monogram">P &amp; N</div>
-    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
-      <span id="musicIcon">♪</span> <span id="musicText">Play Shehnai</span>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      <span>♪</span> <span id="musicLabel">Play Shehnai</span>
     </button>
   </header>
 
-  <!-- Subtle Instrumental Audio (Royalty-free classical/wedding ambiance) -->
-  <audio id="bgMusic" loop>
+  <audio id="bgAudio" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=indian-meditation-110248.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Main App Pages -->
+  <!-- PAGES -->
   <main>
 
-    <!-- PAGE 1: HOME -->
+    <!-- HOME -->
     <section id="page-home" class="page active">
-      <div class="glass-card">
+      <div class="royal-card">
         <div class="shloka">॥ श्री गणेशाय नमः ॥</div>
-        <div class="subtitle">Royal Wedding Invitation</div>
-        
-        <h1 class="couple-names">
+        <div class="kicker">Shubh Vivah Invitation</div>
+
+        <h1 class="couple-title">
           Parul Tripathi
           <span class="amp">&amp;</span>
           Nilesh Shukla
         </h1>
 
-        <div class="divider"></div>
+        <div class="gold-divider"></div>
 
-        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
-          Together with our families, we cordially invite you to grace the auspicious occasion of our wedding celebrations.
+        <p style="font-size: 0.84rem; color: var(--text-soft); line-height: 1.65;">
+          With the blessings of our elders, we joyfully invite you to celebrate the sacred wedding of our beloved Parul with Nilesh.
         </p>
 
-        <div class="wedding-date-badge">9 March 2027</div>
+        <div class="date-pill">9 March 2027</div>
 
-        <!-- Live Countdown -->
-        <div class="countdown">
-          <div class="time-box"><span id="days">00</span><small>Days</small></div>
-          <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
-          <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
-          <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+        <div class="countdown-grid">
+          <div class="cd-box"><span id="cd-days">00</span><small>Days</small></div>
+          <div class="cd-box"><span id="cd-hours">00</span><small>Hours</small></div>
+          <div class="cd-box"><span id="cd-mins">00</span><small>Mins</small></div>
+          <div class="cd-box"><span id="cd-secs">00</span><small>Secs</small></div>
         </div>
 
-        <button class="cta-btn" onclick="openPage('page-events')">View Functions →</button>
+        <button class="royal-btn" onclick="goPage('page-events')">Explore Functions →</button>
       </div>
     </section>
 
-    <!-- PAGE 2: PARIVAAR / BLESSINGS -->
+    <!-- PARIVAAR -->
     <section id="page-family" class="page">
-      <div class="glass-card">
+      <div class="royal-card">
         <div class="shloka">॥ वक्रतुण्ड महाकाय ॥</div>
-        <h2 class="section-title">With Warm Blessings</h2>
-        <div class="divider"></div>
+        <h2 class="heading-royal">Tripathi Parivaar</h2>
+        <div class="gold-divider"></div>
 
-        <div class="host-block">
-          <div class="host-label">Cordially Invited By</div>
-          <div class="host-names">
+        <div class="family-box">
+          <div class="kicker" style="margin-bottom: 4px;">Cordially Inviting You</div>
+          <div class="family-names">
             Smt. Pratibha Tripathi (Goldiee)<br>
             &amp;<br>
             Shri Padmakant Tripathi (Raju)
           </div>
         </div>
 
-        <p class="invite-note">
-          “Aapki snehmayi upasthiti aur aashirwad hamari beti Parul aur Nilesh ke naye jeevan ki shuruat ko aur bhi mangalmay banayegi. Kripya saparivaar padhar kar hamein anugrahit karein.”
+        <p class="bless-quote">
+          “Aapke aashirwad, prem aur muskaan ke bina hamari khushi adhoori hai. Kripya har shubh avsar par saparivaar padhar kar hamari beti Parul aur Nilesh ko aashirwad dein.”
         </p>
 
-        <button class="cta-btn" onclick="openPage('page-events')">Ceremony Schedule →</button>
+        <button class="royal-btn" onclick="goPage('page-events')">View Schedule →</button>
       </div>
     </section>
 
-    <!-- PAGE 3: EVENTS / FUNCTIONS -->
+    <!-- EVENTS -->
     <section id="page-events" class="page">
-      <div class="glass-card">
-        <div class="subtitle">Auspicious Ceremonies</div>
-        <h2 class="section-title">Wedding Functions</h2>
-        <div class="divider"></div>
+      <div class="royal-card">
+        <div class="kicker">Auspicious Ceremonies</div>
+        <h2 class="heading-royal">Wedding Functions</h2>
+        <div class="gold-divider"></div>
 
-        <div class="event-list">
-          <!-- Tilak -->
-          <div class="event-item">
-            <div class="event-info">
+        <div class="events-stack">
+          <div class="event-row">
+            <div>
               <h3>Tilak Ceremony</h3>
-              <p>Traditional blessings &amp; family union</p>
+              <p>Sacred blessings &amp; family celebration</p>
             </div>
-            <div class="event-date-tag">
+            <div class="event-meta">
               <strong>1 March 2027</strong>
-              <span>Auspicious Muhurat</span>
+              <span>Auspicious Day</span>
             </div>
           </div>
 
-          <!-- Haldi -->
-          <div class="event-item">
-            <div class="event-info">
+          <div class="event-row">
+            <div>
               <h3>Haldi Utsav</h3>
-              <p>Morning hues of turmeric &amp; joy</p>
+              <p>Golden turmeric &amp; joyful morning</p>
             </div>
-            <div class="event-date-tag">
+            <div class="event-meta">
               <strong>8 March 2027</strong>
               <span>Morning</span>
             </div>
           </div>
 
-          <!-- Mehndi & Sangeet -->
-          <div class="event-item">
-            <div class="event-info">
+          <div class="event-row">
+            <div>
               <h3>Mehndi &amp; Sangeet</h3>
-              <p>Henna, music, dance &amp; celebration</p>
+              <p>Henna art, music, dance &amp; evening gala</p>
             </div>
-            <div class="event-date-tag">
+            <div class="event-meta">
               <strong>8 March 2027</strong>
               <span>Evening</span>
             </div>
           </div>
 
-          <!-- Vivah / Shadi -->
-          <div class="event-item" style="border-left-color: #f3e5ab; background: rgba(212, 175, 55, 0.12);">
-            <div class="event-info">
+          <div class="event-row featured-wedding">
+            <div>
               <h3>Shubh Vivah (Wedding)</h3>
-              <p>Baraat Swagat, Jaimala &amp; Pheras</p>
+              <p>Baraat, Jaimala &amp; Sacred Pheras</p>
             </div>
-            <div class="event-date-tag">
+            <div class="event-meta">
               <strong>9 March 2027</strong>
               <span>Night</span>
             </div>
           </div>
         </div>
 
-        <button class="cta-btn" onclick="openPage('page-venue')">Check Venue →</button>
+        <button class="royal-btn" onclick="goPage('page-venue')">Location &amp; Map →</button>
       </div>
     </section>
 
-    <!-- PAGE 4: VENUE -->
+    <!-- VENUE + MAP + DISTANCE -->
     <section id="page-venue" class="page">
-      <div class="glass-card">
-        <div class="subtitle">Destination</div>
-        <h2 class="section-title">Wedding Venue</h2>
-        <div class="divider"></div>
+      <div class="royal-card">
+        <div class="kicker">Venue &amp; Navigation</div>
+        <h2 class="heading-royal">Mayur Palace</h2>
+        <p style="font-size: 0.85rem; color: var(--text-soft); margin-top: 4px;">
+          Bihar Road • Royal Celebration Destination
+        </p>
 
-        <div class="venue-box">
-          <div class="venue-name">Mayur Palace</div>
-          <div class="venue-address">
-            Bihar Road<br>
-            (All wedding celebrations will be hosted here)
-          </div>
+        <div class="map-frame-wrap">
+          <iframe
+            id="venueMap"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Mayur%20Palace%20Bihar%20Road&t=&z=14&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
 
-          <a class="map-link-btn" href="https://www.google.com/maps/search/?api=1&query=Mayur+Palace+Bihar+Road" target="_blank" rel="noopener">
-            📍 Open in Google Maps
+        <div class="distance-readout" id="distanceBox">
+          Tap "Distance From Me" to check approximate travel distance
+        </div>
+
+        <div class="location-actions">
+          <button class="ghost-btn" onclick="checkMyDistance()">📏 Distance From Me</button>
+          <a class="ghost-btn" href="https://www.google.com/maps/dir/?api=1&destination=Mayur+Palace+Bihar+Road" target="_blank" rel="noopener">
+            🧭 Start Navigation
           </a>
         </div>
 
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 16px;">
-          For route assistance or accommodation queries, feel free to contact us directly via the RSVP tab.
-        </p>
-
-        <button class="cta-btn" onclick="openPage('page-rsvp')">Confirm RSVP →</button>
+        <button class="royal-btn" onclick="goPage('page-rsvp')">Confirm RSVP →</button>
       </div>
     </section>
 
-    <!-- PAGE 5: RSVP & CONTACT -->
+    <!-- RSVP -->
     <section id="page-rsvp" class="page">
-      <div class="glass-card">
-        <div class="subtitle">We Await Your Presence</div>
-        <h2 class="section-title">RSVP &amp; Contact</h2>
-        <div class="divider"></div>
+      <div class="royal-card">
+        <div class="kicker">Royal Hospitality</div>
+        <h2 class="heading-royal">RSVP &amp; Contact</h2>
+        <div class="gold-divider"></div>
 
-        <p style="font-size: 0.83rem; color: var(--text-muted);">
-          Apni upasthiti confirm karne ke liye details bharein aur seedhe WhatsApp par message bhejein:
+        <p style="font-size: 0.82rem; color: var(--text-soft);">
+          Apni confirmation details bharein—seedhe WhatsApp par message bhejne ke liye:
         </p>
 
-        <form class="rsvp-form" onsubmit="sendWhatsAppRSVP(event)">
-          <input type="text" id="guestName" placeholder="Aapka Shubh Naam (Your Name)" required />
-          <select id="guestCount">
-            <option value="1 Person">1 Guest</option>
-            <option value="2 Persons">2 Guests (Couple)</option>
-            <option value="Family (3-5 Persons)" selected>With Family (3-5 Guests)</option>
-            <option value="Full Family (5+ Persons)">Full Family (5+ Guests)</option>
+        <form class="rsvp-box" onsubmit="submitRSVP(event)">
+          <input type="text" id="rsvpName" placeholder="Aapka Shubh Naam (Full Name)" required />
+          <select id="rsvpGuests">
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests">2 Guests</option>
+            <option value="Family (3-5 Guests)" selected>With Family (3–5 Guests)</option>
+            <option value="Full Family (5+ Guests)">Full Family (5+ Guests)</option>
           </select>
-          <select id="guestEvents">
-            <option value="All Functions (1st, 8th & 9th March)">Attending All Functions</option>
-            <option value="8th & 9th March (Haldi, Sangeet & Shadi)">8th &amp; 9th March Functions</option>
-            <option value="9th March (Shadi Only)">9th March (Wedding Only)</option>
+          <select id="rsvpFunction">
+            <option value="All Functions (1, 8 & 9 March)">Attending All Functions</option>
+            <option value="8 & 9 March (Haldi, Sangeet & Shadi)">8 &amp; 9 March Functions</option>
+            <option value="9 March (Shadi Only)">9 March Wedding Only</option>
           </select>
-          <button type="submit" class="cta-btn" style="width: 100%; margin-top: 6px;">
-            Send Confirmation on WhatsApp
+          <button type="submit" class="royal-btn" style="width: 100%; margin-top: 4px;">
+            Send WhatsApp RSVP
           </button>
         </form>
 
-        <div style="margin-top: 18px; font-size: 0.82rem; color: var(--gold-light);">
-          Direct Contact: <strong>+91 78974 15058</strong>
+        <div style="margin-top: 16px; font-size: 0.82rem; color: var(--gold-1);">
+          Contact: <strong>+91 78974 15058</strong>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- App-Style Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="page-home" onclick="openPage('page-home')">Home</button>
-    <button class="nav-btn" data-target="page-family" onclick="openPage('page-family')">Parivaar</button>
-    <button class="nav-btn" data-target="page-events" onclick="openPage('page-events')">Events</button>
-    <button class="nav-btn" data-target="page-venue" onclick="openPage('page-venue')">Venue</button>
-    <button class="nav-btn" data-target="page-rsvp" onclick="openPage('page-rsvp')">RSVP</button>
+  <!-- Bottom App Navigation -->
+  <nav class="app-nav">
+    <button class="tab-btn active" data-page="page-home" onclick="goPage('page-home')">Home</button>
+    <button class="tab-btn" data-page="page-family" onclick="goPage('page-family')">Parivaar</button>
+    <button class="tab-btn" data-page="page-events" onclick="goPage('page-events')">Events</button>
+    <button class="tab-btn" data-page="page-venue" onclick="goPage('page-venue')">Venue</button>
+    <button class="tab-btn" data-page="page-rsvp" onclick="goPage('page-rsvp')">RSVP</button>
   </nav>
 
   <script>
-    // Page Switching Logic (No Scrolling Needed)
-    function openPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-      const targetPage = document.getElementById(pageId);
-      if (targetPage) targetPage.classList.add('active');
-
-      const activeBtn = document.querySelector(`.nav-btn[data-target="${pageId}"]`);
-      if (activeBtn) activeBtn.classList.add('active');
+    // Unlock Grand Curtain
+    function unlockInvitation() {
+      document.getElementById('intro-curtain').classList.add('hidden');
+      const audio = document.getElementById('bgAudio');
+      audio.play().then(() => {
+        musicPlaying = true;
+        document.getElementById('musicLabel').innerText = 'Pause Music';
+      }).catch(() => {});
     }
 
-    // Countdown Timer to 9 March 2027
-    const weddingDate = new Date("March 9, 2027 19:00:00").getTime();
+    // Page Switcher (No Scroll Needed)
+    function goPage(pageId) {
+      document.querySelectorAll('.page').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
 
-      if (distance < 0) {
-        document.getElementById("days").innerText = "00";
-        document.getElementById("hours").innerText = "00";
-        document.getElementById("minutes").innerText = "00";
-        document.getElementById("seconds").innerText = "00";
+      const activeTab = document.querySelector(`.tab-btn[data-page="${pageId}"]`);
+      if (activeTab) activeTab.classList.add('active');
+    }
+
+    // Countdown to 9 March 2027
+    const targetDate = new Date("March 9, 2027 19:00:00").getTime();
+    function tickCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(s).padStart(2, '0');
+    }
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
+
+    // Music Toggle
+    const bgAudio = document.getElementById('bgAudio');
+    let musicPlaying = false;
+    function toggleMusic() {
+      const label = document.getElementById('musicLabel');
+      if (musicPlaying) {
+        bgAudio.pause();
+        label.innerText = 'Play Shehnai';
+      } else {
+        bgAudio.play().catch(() => {});
+        label.innerText = 'Pause Music';
+      }
+      musicPlaying = !musicPlaying;
+    }
+
+    // Distance Calculator (Haversine formula + Live Directions link)
+    // Note: If you have exact latitude & longitude of Mayur Palace, Bihar Road, update VENUE_LAT & VENUE_LNG below.
+    const VENUE_LAT = 25.7145;
+    const VENUE_LNG = 81.5092;
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function checkMyDistance() {
+      const box = document.getElementById('distanceBox');
+      if (!navigator.geolocation) {
+        box.innerText = "Location unsupported on this browser. Use 'Start Navigation' above.";
         return;
       }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").innerText = String(days).padStart(2, '0');
-      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-    }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-
-    // Background Music Toggle
-    const bgMusic = document.getElementById('bgMusic');
-    const musicText = document.getElementById('musicText');
-    let isPlaying = false;
-
-    function toggleMusic() {
-      if (isPlaying) {
-        bgMusic.pause();
-        musicText.innerText = "Play Shehnai";
-      } else {
-        bgMusic.play().catch(() => {});
-        musicText.innerText = "Pause Music";
-      }
-      isPlaying = !isPlaying;
+      box.innerText = "Fetching your location...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const km = getDistanceKm(pos.coords.latitude, pos.coords.longitude, VENUE_LAT, VENUE_LNG);
+          const roadEst = (km * 1.22).toFixed(1);
+          box.innerHTML = `Approx. <strong>${roadEst} km</strong> by road from your current location`;
+        },
+        () => {
+          box.innerText = "Location permission denied. Tap 'Start Navigation' for Google Maps route.";
+        }
+      );
     }
 
-    // WhatsApp RSVP Redirect
-    function sendWhatsAppRSVP(e) {
+    // WhatsApp RSVP
+    function submitRSVP(e) {
       e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const count = document.getElementById('guestCount').value;
-      const events = document.getElementById('guestEvents').value;
+      const name = document.getElementById('rsvpName').value.trim();
+      const guests = document.getElementById('rsvpGuests').value;
+      const fn = document.getElementById('rsvpFunction').value;
 
-      const message = `Namaste Tripathi Parivaar! 🙏%0A%0AMain *${name}* Parul & Nilesh ki shaadi ke liye apni RSVP confirm kar raha/rahi hoon.%0A• Guests: ${count}%0A• Attending: ${events}%0A%0ABahut-bahut shubhkamnayein!`;
-
-      const whatsappURL = `https://wa.me/917897415058?text=${message}`;
-      window.open(whatsappURL, '_blank');
+      const text = `Namaste Tripathi Parivaar! 🙏%0A%0AMain *${name}* Parul & Nilesh ki shaadi ke liye apni RSVP confirm kar raha/rahi hoon.%0A• Guests: ${guests}%0A• Functions: ${fn}%0A%0ABahut-bahut shubhkamnayein!`;
+      window.open(`https://wa.me/917897415058?text=${text}`, '_blank');
     }
+
+    // Floating Gold Sparkles Canvas
+    const canvas = document.getElementById('sparkles');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 38; i++) {
+      dots.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.6,
+        vy: Math.random() * 0.45 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.7 + 0.2
+      });
+    }
+
+    function animateDots() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 224, 120, ${d.alpha})`;
+        ctx.fill();
+        d.y -= d.vy;
+        d.x += d.vx;
+        if (d.y < -10) {
+          d.y = canvas.height + 10;
+          d.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(animateDots);
+    }
+    animateDots();
   </script>
 </body>
 </html>
